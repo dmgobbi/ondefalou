@@ -1,0 +1,14 @@
+// Text helpers shared by the Cloudflare backend and the ingestion script. STOP and stem are copies of the ones in
+// src/app.js (the browser search); test/api.mjs fails if they drift apart, so server and browser fold words the same way.
+export const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const tokenize = s => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+export const STOP = new Set('de a o que e do da em um para com nao uma os no se na por mais as dos como mas ao ele das tem seu sua ou ser quando muito ha nos ja esta eu tambem so pelo pela ate isso ela entre era depois sem mesmo aos ter seus quem nas me esse eles estao voce tinha foram essa num nem suas meu as minha tem numa pelos elas havia seja qual sera nos tenho lhe deles essas esses pelas este fosse dele tu te voces vos lhes meus minhas teu tua teus tuas nosso nossa nossos nossas dela delas esta estes estas aquele aquela aqueles aquelas isto aquilo estou esta estamos estao estive esteve estivemos estiveram estava estavamos estavam estivera estiveramos esteja estejamos estejam estivesse estivessemos estivessem estiver estivermos estiverem hei ha havemos hao houve houvemos houveram houvera houvermos haja hajamos hajam houvesse houvessemos houvessem houver houvermos houverem houverei houvera sou somos sao era eramos eram fui foi fomos foram fora foramos seja sejamos sejam fosse fossemos fossem for formos forem serei sera seremos serao seria seriamos seriam tenho tem temos tem tinha tinhamos tinham tive teve tivemos tiveram tivera tiveramos tenha tenhamos tenham tivesse tivessemos tivessem tiver tivermos tiverem terei tera teremos terao teria teriamos teriam ne ta ai pra pro la ca ta to'.split(' '));
+export const stem = /*stem*/function(w){ if(w.length<4||/^\d+$/.test(w)) return w;
+  if(/(oes|aes)$/.test(w)) w=w.slice(0,-3)+'ao'; else if(/ais$/.test(w)&&w.length>4) w=w.slice(0,-3)+'al'; else if(/eis$/.test(w)&&w.length>5) w=w.slice(0,-3)+'el'; else if(/ois$/.test(w)) w=w.slice(0,-3)+'ol'; else if(/ns$/.test(w)) w=w.slice(0,-2)+'m'; else if(/[rz]es$/.test(w)&&w.length>5) w=w.slice(0,-2); else if(/s$/.test(w)&&!/(ss|us|is)$/.test(w)) w=w.slice(0,-1);
+  if(w.length>4&&/[aoe]$/.test(w)) w=w.slice(0,-1); return w; }/*/stem*/;
+// Spelling family of the chat regular "Capivarafy": a copy of GC.alias in src/app.js (test/api.mjs fails if they drift apart).
+export const alias = /*alias*/(function(){
+  const canon='capivarafy', terms=['capivarafy','capivarafi','capivarify','capivarifi','capivarafai','capivarfy','capevarfy','capify'], pairs=[['capivara','fai'],['capivara','fay'],['capivara','fy']], T=new Set(terms);
+  return {canon, terms, pairs, tokens:toks=>{ const o=[]; for(let i=0;i<toks.length;i++){ const t=toks[i], pr=pairs.some(p=>p[0]===t&&p[1]===toks[i+1]);
+    if(T.has(t)||pr){ if(pr) i++; if(o[o.length-1]!==canon) o.push(canon); } else o.push(t); } return o; }};
+})()/*/alias*/;

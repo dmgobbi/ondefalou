@@ -1,0 +1,34 @@
+[
+ {
+  "video_id": "9R0s06BWu_w",
+  "title": "Como ir de R$10k para R$100k usando IA",
+  "date": "2026-11-07",
+  "type": "live",
+  "duration_seconds": 7,
+  "url": "https://www.youtube.com/watch?v=9R0s06BWu_w",
+  "duplicate_of": null,
+  "in_unique_set": true,
+  "source": "youtube_auto_captions",
+  "caption_kind": "auto",
+  "segment_count": 1,
+  "caption_seconds": 2.4,
+  "has_youtube_chapters": false,
+  "enriched": false
+ },
+ {
+  "video_id": "P5UAbqehHBs",
+  "title": "ESPECIAL: Founders Brasileiros Falam Sem Filtro Sobre IPO, IA e Execução | GigaCast #156",
+  "date": "2026-11-02",
+  "type": "episode",
+  "duration_seconds": 2682,
+  "url": "https://www.youtube.com/watch?v=P5UAbqehHBs",
+  "duplicate_of": null,
+  "in_unique_set": true,
+  "source": "youtube_auto_captions",
+  "caption_kind": "auto",
+  "segment_count": 1488,
+  "caption_seconds": 2681.8,
+  "has_youtube_chapters": false,
+  "enriched": true
+ }
+]

@@ -1,0 +1,21 @@
+# Optional Cloudflare backend for /api/* (server-side search, shared answers). Copy to wrangler.toml once the D1
+# database and the Vectorize index exist, and paste the database id that `wrangler d1 create` prints.
+# wrangler.toml is git-ignored. With no bindings, /api/* answers 503 and the site still works: keyword search runs in
+# the browser from static files and meaning search uses the on-device model.
+
+name = "ondefalou"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gigacast"
+database_id = "PASTE-THE-ID-FROM-wrangler-d1-create"
+migrations_dir = "migrations"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "gigacast-chunks"           # 1024 dims, cosine (bge-m3)
+
+[ai]
+binding = "AI"                           # Workers AI: embeds each query with @cf/baai/bge-m3

@@ -1,0 +1,1 @@
+{"name":"gigacast-site-v2","private":true,"type":"module","license":"MIT","dependencies":{"@fontsource-variable/instrument-sans":"^5.3.1","@fontsource-variable/newsreader":"^5.3.1","@fontsource-variable/plus-jakarta-sans":"^5.3.1","@fontsource/ibm-plex-mono":"^5.3.2","@fontsource/ibm-plex-sans":"^5.3.1","@fontsource/instrument-serif":"^5.3.1","puppeteer-core":"^26.1.0"}}

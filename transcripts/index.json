@@ -1,0 +1,52 @@
+[
+ {
+  "video_id": "ejlY3jxUCZA",
+  "type": "live",
+  "date": "2025-09-29",
+  "title": "Como ficar rico com IA - ao vivo com Ale Dubugras",
+  "source": "asr_assemblyai+llm_corrected",
+  "base_provider": "assemblyai",
+  "llm_corrected": true,
+  "speakers_named": true,
+  "gemini_chunks": "1/1",
+  "speakers": [
+   {
+    "id": "spk0",
+    "name": "Alexandre Dubugras",
+    "role": "host",
+    "confidence": "medium"
+   }
+  ],
+  "segment_count": 1,
+  "word_count": 16,
+  "duration_seconds": 40
+ },
+ {
+  "video_id": "P5UAbqehHBs",
+  "type": "episode",
+  "date": "2026-11-02",
+  "title": "ESPECIAL: Founders Brasileiros Falam Sem Filtro Sobre IPO, IA e Execução | GigaCast #156",
+  "source": "asr_assemblyai+llm_corrected",
+  "base_provider": "assemblyai",
+  "llm_corrected": true,
+  "speakers_named": true,
+  "gemini_chunks": "0/9",
+  "speakers": [
+   {
+    "id": "spk0",
+    "name": "Marcelo",
+    "role": "guest",
+    "confidence": "high"
+   },
+   {
+    "id": "spk1",
+    "name": "Alexandre Dubugras",
+    "role": "host",
+    "confidence": "high"
+   }
+  ],
+  "segment_count": 210,
+  "word_count": 8712,
+  "duration_seconds": 2682
+ }
+]

@@ -1,0 +1,13 @@
+node_modules/
+site-v2/public/
+site-v2/cf-out/
+site-v2/og/
+.wrangler/
+wrangler.toml
+.dev.vars
+.env
+.env.*
+*.pem
+*.key
+engine/tx_chunks/*.jsonl
+.DS_Store
